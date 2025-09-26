@@ -12,8 +12,10 @@ import {
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
+  ChartLegend,
+  ChartLegendContent,
 } from '@/components/ui/chart';
-import { PieChart, Pie, Cell } from 'recharts';
+import { PieChart, Pie } from 'recharts';
 
 interface FdResultsCardProps {
   principal: number;
@@ -33,11 +35,11 @@ const formatCurrency = (value: number) => {
 const chartConfig = {
   principal: {
     label: 'Principal',
-    color: 'hsl(var(--secondary))',
+    color: 'hsl(var(--chart-1))',
   },
   interest: {
     label: 'Total Interest',
-    color: 'hsl(var(--accent))',
+    color: 'hsl(var(--chart-2))',
   },
 } satisfies ChartConfig;
 
@@ -84,7 +86,10 @@ export default function FdResultsCard({
             <PieChart>
               <ChartTooltip
                 cursor={false}
-                content={<ChartTooltipContent hideLabel />}
+                content={<ChartTooltipContent 
+                  formatter={(value, name) => `${formatCurrency(value as number)}`}
+                  hideLabel 
+                />}
               />
               <Pie
                 data={chartData}
@@ -92,11 +97,11 @@ export default function FdResultsCard({
                 nameKey="name"
                 innerRadius={60}
                 strokeWidth={5}
-              >
-                 {chartData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.fill} />
-                  ))}
-              </Pie>
+              />
+              <ChartLegend
+                content={<ChartLegendContent nameKey="name" />}
+                className="-mt-4"
+              />
             </PieChart>
           </ChartContainer>
         </div>
