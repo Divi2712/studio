@@ -8,7 +8,7 @@ export default function Home() {
         <div className="flex items-center gap-3 mb-2">
           <Landmark className="h-10 w-10 text-primary" />
           <h1 className="text-4xl md:text-5xl font-headline font-bold text-primary">
-            FD Clarity
+            Divii FD
           </h1>
         </div>
         <p className="text-lg text-muted-foreground mb-10 text-center">

@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'FD Clarity',
+  title: 'Divii FD',
   description: 'Your smart fixed deposit calculator and advisor.',
 };
 
