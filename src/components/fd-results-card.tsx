@@ -62,22 +62,6 @@ export default function FdResultsCard({
         </CardDescription>
       </CardHeader>
       <CardContent className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="flex flex-col justify-center space-y-4">
-          <div>
-            <p className="text-sm text-muted-foreground">Principal Amount</p>
-            <p className="text-2xl font-bold">{formatCurrency(principal)}</p>
-          </div>
-          <div>
-            <p className="text-sm text-muted-foreground">Total Interest</p>
-            <p className="text-2xl font-bold text-accent-foreground" style={{color: 'hsl(var(--accent))'}}>{formatCurrency(interest)}</p>
-          </div>
-          <div>
-            <p className="text-sm text-muted-foreground">Maturity Amount</p>
-            <p className="text-3xl font-bold text-primary">
-              {formatCurrency(maturityAmount)}
-            </p>
-          </div>
-        </div>
         <div className="flex items-center justify-center">
           <ChartContainer
             config={chartConfig}
@@ -87,7 +71,7 @@ export default function FdResultsCard({
               <ChartTooltip
                 cursor={false}
                 content={<ChartTooltipContent 
-                  formatter={(value, name) => `${formatCurrency(value as number)}`}
+                  formatter={(value) => `${formatCurrency(value as number)}`}
                   hideLabel 
                 />}
               />
@@ -104,6 +88,22 @@ export default function FdResultsCard({
               />
             </PieChart>
           </ChartContainer>
+        </div>
+        <div className="flex flex-col justify-center space-y-4">
+          <div>
+            <p className="text-sm text-muted-foreground">Principal Amount</p>
+            <p className="text-2xl font-bold">{formatCurrency(principal)}</p>
+          </div>
+          <div>
+            <p className="text-sm text-muted-foreground">Total Interest</p>
+            <p className="text-2xl font-bold text-accent-foreground" style={{color: 'hsl(var(--accent))'}}>{formatCurrency(interest)}</p>
+          </div>
+          <div>
+            <p className="text-sm text-muted-foreground">Maturity Amount</p>
+            <p className="text-3xl font-bold text-primary">
+              {formatCurrency(maturityAmount)}
+            </p>
+          </div>
         </div>
       </CardContent>
     </Card>
